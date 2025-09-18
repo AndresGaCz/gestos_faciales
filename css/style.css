@@ -1,0 +1,180 @@
+/* --- Reseteo Básico y Configuración Global --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #1a1a2e; /* Un azul oscuro profundo */
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Evita que las formas del fondo creen scrollbars */
+    position: relative;
+}
+
+/* --- Fondo con Formas Animadas (Efecto Sutil) --- */
+.background-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #16222A, #3A6073);
+    z-index: -1;
+}
+
+.background-shapes::before,
+.background-shapes::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(142, 68, 173, 0.3) 0%, rgba(142, 68, 173, 0) 70%);
+    animation: float 15s infinite ease-in-out;
+}
+
+.background-shapes::before {
+    width: 400px;
+    height: 400px;
+    top: 10%;
+    left: 15%;
+}
+
+.background-shapes::after {
+    width: 300px;
+    height: 300px;
+    bottom: 5%;
+    right: 10%;
+    animation-delay: 3s;
+    animation-duration: 20s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-30px) translateX(20px); }
+    100% { transform: translateY(0px) translateX(0px); }
+}
+
+/* --- Contenedor Principal (Tarjeta Principal) --- */
+.container {
+    width: 90%;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    padding: 2rem 3rem;
+    text-align: center;
+}
+
+/* --- Encabezado y Títulos --- */
+header {
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    color: #00aaff;
+    letter-spacing: 1px;
+}
+
+/* --- Contenedor de Video --- */
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+#webcam, #output_canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+#webcam {
+    transform: scaleX(-1); /* Espejo para que se vea natural */
+}
+
+#output_canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: scaleX(-1);
+}
+
+/* --- Sección de Contadores --- */
+.counters {
+    display: flex;
+    justify-content: space-around;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.counter-box {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 1rem;
+    width: 30%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.counter-box:hover {
+    background: rgba(0, 0, 0, 0.4);
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.counter-box h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #00aaff;
+}
+
+.counter-box p {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* --- Responsividad para pantallas pequeñas --- */
+@media (max-width: 768px) {
+    .container {
+        padding: 2rem 1.5rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .counters {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .counter-box {
+        width: 80%;
+    }
+}
